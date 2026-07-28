@@ -32,7 +32,7 @@ admin.site.register(Section)
 @admin.register(SectionItem)
 class SectionItemAdmin(admin.ModelAdmin):
     list_display = ['section', 'title', 'is_present_display', 'get_variations', 'order', 'description']
-    list_filter = ['is_present', 'section']
+    list_filter = ['is_present', 'section', 'variation']
 
     @admin.display(description="Variatios")
     def get_variations(self, obj):

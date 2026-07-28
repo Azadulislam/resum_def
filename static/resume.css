@@ -67,12 +67,6 @@
 .pdf-preview-stage {
     position: relative;
     margin: 0 auto;
-    /* In preview mode, cards 0/N extend 0.4in above/below the continuous content.
-       Pad the stage by that amount so the card shadows are fully visible. */
-    padding-top: 0.4in;
-    padding-bottom: 0.4in;
-    /* Block margin collapse between stage and cv-shell so header h1's margin
-       doesn't shift cv-shell down off the first card's dashed border. */
     display: flow-root;
 }
 

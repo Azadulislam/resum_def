@@ -239,15 +239,15 @@
                                 <h4>{{ item.title  | default:""}}</h4>
                                 <p class="cv-tools-tech-desc">{{ item.description | safe }}</p>
                             </div>
-                            {% elif entry.section.key == 'experience' and item.title %}
+                            {% elif entry.section.key == 'experience' or entry.section.key == 'education' and item.title %}
                             <div class="cv-item">
-                                <div class="cv_exop_title" style="display: flex; justify-content: space-between; gap: 5px;flex-wrap: wrap; margin-bottom: 5px">
-                                    <div style="display: flex; gap: 5px;">
+                                <div class="cv_exop_title" style="display: flex; justify-content: space-between; gap: 5px; margin-bottom: 5px">
+                                    <div style="display: flex; gap: 5px; flex-wrap: wrap">
                                     <h4>{{ item.title | default:"" | safe}}{% if item.organization %},{% endif %} </h4>
                                     <span style="font-style: italic;">{{ item.organization | default:"" }} </span>
                                     </div>
                                     {% if item.startdate or item.enddate or item.is_present %}
-                                        <div class="cv-dates">
+                                        <div class="cv-dates" style="white-space: nowrap">
                                             {{ item.startdate|date:"M Y"|default:'' }}
                                             {% if item.enddate or item.is_present %} - {% endif %}
                                             {% if item.is_present and not item.enddate %}Present{% else %}{{ item.enddate|date:"M Y" }}{% endif %}

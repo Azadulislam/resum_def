@@ -130,6 +130,11 @@ class Variation(models.Model):
                     profile.variation.add(self)
                 except Exception:
                     pass
+            for sectionItem in SectionItem.objects.prefetch_related('variation').all():
+                try:
+                    sectionItem.variation.add(self)
+                except Exception:
+                    pass
 
     def get_absolute_url(self):
         return reverse("variation-detail", kwargs={"pk": self.pk})
