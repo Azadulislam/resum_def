@@ -39,29 +39,29 @@
         <div class="cv-section-list">
             {% for entry in sections %}
                 <section class="cv-section">
-                    <div class="no-break-iside">
+                    <div class="no-break-inside">
                         <h3>{{ entry.section.title }}</h3>
                         <hr style="margin: 0.4rem 0;">
                     </div>
                     <div class="cv-tools-tech-desc" style="text-align: justify;">{{ entry.section.description | safe  }}</div>
                     {% for item in entry.items %}
                         <div class=" no-break-inside">
-                            {% if entry.section.key == 'certification' and item.title %}
+                            {% comment %} {% if entry.section.key == 'certification' and item.title %}
                             <div class="cv-item cv_certification">
                                 <h4>{{ item.title | safe  | default:""}}</h4>
                                 <p class="cv-certification-desc">{{ item.description | safe }}</p>
-                            </div>
-                            {% elif entry.section.title.lower == 'tools and technology' and item.title %}
+                            </div> {% endcomment %}
+                            {% if entry.section.title.lower == 'tools and technology' and item.title %}
                             <div class="cv_tools-tech">
                                 <h4>{{ item.title  | default:""}}</h4>
                                 <p class="cv-tools-tech-desc">{{ item.description | safe }}</p>
                             </div>
-                            {% elif entry.section.key == 'experience' or entry.section.key == 'education' and item.title %}
+                            {% elif entry.section.key == 'experience' or entry.section.key == 'education' or entry.section.key == 'certification' and item.title %}
                             <div class="cv-item">
                                 <div class="cv_exop_title" style="display: flex; justify-content: space-between; gap: 5px; margin-bottom: 5px">
                                     <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                                    <h4>{{ item.title | default:"" | safe}}{% if item.organization %},{% endif %} </h4>
-                                    <span style="font-style: italic;">{{ item.organization | default:"" }} </span>
+                                        <h4>{{ item.title | default:"" | safe}}{% if item.organization %},{% endif %} </h4>
+                                        <span style="font-style: italic;">{{ item.organization | default:"" }} </span>
                                     </div>
                                     {% if item.startdate or item.enddate or item.is_present %}
                                         <div class="cv-dates" style="white-space: nowrap">
@@ -116,7 +116,7 @@
         const options = {
             margin: 0.4,
             filename: '{{ selected_variation.title }} "|" {{ profile.name }}-CV.pdf',
-            image: { type: 'jpeg', quality: 0.85 },
+            image: { type: 'jpeg', quality: 0.65 },
             html2canvas: {scale: 2},
             jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
         };

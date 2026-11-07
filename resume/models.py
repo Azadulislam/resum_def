@@ -9,7 +9,7 @@ from django.db.models import Max
 
 
 class Profile(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    id = models.UUIDField(max_length=36, primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255)
     title = models.CharField(max_length=255)
     description = RichTextField(blank=True, null=True)
