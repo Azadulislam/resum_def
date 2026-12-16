@@ -68,6 +68,12 @@
                                         {% if item.github %}
                                             <a href="{{ item.github }}" class="cv-link"><i class="fa-brands fa-github"></i> GitHub</a>
                                         {% endif %}
+                                        {% if item.backendRepo %}
+                                            <a href="{{ item.backendRepo }}" class="cv-link"><i class="fa-brands fa-github"></i> Backend Repo</a>
+                                        {% endif %}
+                                        {% if item.frontendRepo %}
+                                            <a href="{{ item.frontendRepo }}" class="cv-link"><i class="fa-brands fa-github"></i> Frontend Repo</a>
+                                        {% endif %}
                                         {% if item.demovid %}
                                             <a href="{{ item.demovid }}" class="cv-link"><i class="fa-solid fa-video"></i> Demo</a>
                                         {% endif %}

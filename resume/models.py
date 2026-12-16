@@ -77,6 +77,8 @@ class SectionItem(models.Model):
     title = models.CharField(max_length=255, blank=True, null=True)
     description = SummernoteTextField(blank=True, null=True)
     link = models.URLField(blank=True, null=True)
+    backendRepo = models.URLField(blank=True, null=True)
+    frontendRepo = models.URLField(blank=True, null=True)
     github = models.URLField(blank=True, null=True)
     demovid = models.URLField(blank=True, null=True)
     startdate = models.DateField(blank=True, null=True)
