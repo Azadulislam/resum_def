@@ -56,7 +56,9 @@
     accent-color: #4f46e5;
     cursor: pointer;
 }
-
+ul{
+    margin-bottom: 5px;
+}
 .pdf-preview-mode .cv-outer-stage {
     background: #f3f4f6;
     padding: 2.5rem 1.5rem;

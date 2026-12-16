@@ -23,13 +23,13 @@
 <div class="cv-shell" id="cv-shell" style="width: 700px; color: black;box-sizing: border-box;">
     <div class="cv-header">
         <h1 style="text-align: center;">{{ profile.name }}</h1>
-        <div class="cv-links" style="text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.5rem; margin-bottom: 0.5rem; max-width: 80%; margin: 0 auto;">
-            {% if profile.location %}<span><i class="fas fa-map-marker-alt"></i> {{ profile.location }}</span>{% endif %}
+        <div class="cv-links" style="text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.5rem; margin-bottom: 0.5rem; max-width: 90%; margin: 0 auto;">
+            {% if profile.portfolio %}<a href="{{ profile.portfolio }}" target="_blank"><i class="fas fa-briefcase"></i> {{ profile.portfolio }}</a>{% endif %}
+            {% if profile.github %}<a href="{{ profile.github }}" target="_blank"><i class="fab fa-github"></i> {{ profile.gtuser }}</a>{% endif %}
+            {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank"><i class="fab fa-linkedin"></i> {{ profile.lnuser }}</a>{% endif %}
             {% if profile.phone %}<span><i class="fas fa-phone"></i> {{ profile.phone }}</span>{% endif %}
             {% if profile.email %}<span><a href="mailto:{{ profile.email }}"><i class="fas fa-envelope"></i> {{ profile.email }}</a></span>{% endif %}
-            {% if profile.github %}<a href="{{ profile.github }}" target="_blank"><i class="fab fa-github"></i> {{ profile.github }}</a>{% endif %}
-            {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank"><i class="fab fa-linkedin"></i> {{ profile.linkedin }}</a>{% endif %}
-            {% if profile.portfolio %}<a href="{{ profile.portfolio }}" target="_blank"><i class="fas fa-briefcase"></i> {{ profile.portfolio }}</a>{% endif %}
+            {% if profile.location %}<span><i class="fas fa-map-marker-alt"></i> {{ profile.location }}</span>{% endif %}
             {% if profile.remote_ready %}<span style="font-weight: bold;"><i class="fas fa-laptop-code"></i> Remote Ready</span>{% endif %}
         </div>
         <!-- <div style="text-align: justify;">{{ profile.description | safe }}</div> -->
@@ -62,6 +62,15 @@
                                     <div style="display: flex; gap: 5px; flex-wrap: wrap;">
                                         <h4>{{ item.title | default:"" | safe}}{% if item.organization %},{% endif %} </h4>
                                         <span style="font-style: italic;">{{ item.organization | default:"" }} </span>
+                                        {% if item.link %}
+                                        <a href="{{ item.link }}" class="cv-link"><i class="fa-solid fa-link"></i> Live</a>
+                                        {% endif %}
+                                        {% if item.github %}
+                                            <a href="{{ item.github }}" class="cv-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                                        {% endif %}
+                                        {% if item.demovid %}
+                                            <a href="{{ item.demovid }}" class="cv-link"><i class="fa-solid fa-video"></i> Demo</a>
+                                        {% endif %}
                                     </div>
                                     {% if item.startdate or item.enddate or item.is_present %}
                                         <div class="cv-dates" style="white-space: nowrap">
@@ -78,7 +87,13 @@
                                 <div class="cv_project_title" style="display: flex; gap: 5px;flex-wrap: wrap; margin-bottom: 5px">
                                     <h4>{{ item.title | default:"" | safe}}</h4>
                                     {% if item.link %}
-                                        <a href="{{ item.linik }}" class="cv-link">{{ item.link }}</a>
+                                        <a href="{{ item.link }}" class="cv-link"><i class="fa-solid fa-link"></i> Live</a>
+                                    {% endif %}
+                                    {% if item.github %}
+                                        <a href="{{ item.github }}" class="cv-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                                    {% endif %}
+                                    {% if item.demovid %}
+                                        <a href="{{ item.demovid }}" class="cv-link"><i class="fa-solid fa-video"></i> Demo</a>
                                     {% endif %}
                                 </div>
                                 <p>{{ item.description | default:'' | safe }}</p>

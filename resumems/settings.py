@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-(t%-&+3xom2ya&vpxbfo)raf4^hugr3urm1lcv8tgmgajm4mzr
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -39,11 +39,22 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'resume',
     'debug_toolbar',
-    'ckeditor',
+    'django_summernote',
 ]
-CKEDITOR_CONFIGS = {
-    'default': {
-        'toolbar': 'full',
+
+SUMMERNOTE_CONFIG = {
+    'summernote': {
+        'toolbar': [
+            ['style', ['style']],
+            ['font', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+            ['fontname', ['fontname']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['height', ['height']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'video']],
+            ['view', ['fullscreen', 'codeview']],
+        ],
         'height': 300,
         'width': '100%',
     }
@@ -84,18 +95,19 @@ WSGI_APPLICATION = 'resumems.wsgi.application'
 
 DATABASES = {
     'default': {
-    'ENGINE': 'django.db.backends.mysql',
-    'NAME': 'resumems',
-    'USER': 'root',
+    'ENGINE': 'django.db.backends.postgresql',
+    'NAME': 'resume',
+    'USER': 'postgres',
     'PASSWORD': '',
     'HOST': 'localhost',  # Or your server's IP address
-    'PORT': '3306',  
+    'PORT': '5432',  
     }
 }
 
 INTERNAL_IPS = [
     "127.0.0.1",
 ]
+
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
@@ -134,4 +146,6 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 LOGIN_URL = '/admin/login'

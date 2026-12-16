@@ -2,21 +2,22 @@ import uuid
 
 from django.db import models
 from django.urls import reverse
-from ckeditor.fields import RichTextField
 from django.utils.text import slugify
 from django.db.models import Max
-
+from django_summernote.fields import SummernoteTextField
 
 
 class Profile(models.Model):
     id = models.UUIDField(max_length=36, primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=255)
     title = models.CharField(max_length=255)
-    description = RichTextField(blank=True, null=True)
+    description = SummernoteTextField(blank=True, null=True)
     location = models.CharField(max_length=255, blank=True, null=True)
     phone = models.CharField(max_length=255, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
+    gtuser = models.CharField(max_length=255, blank=True, null=True)
     github = models.URLField(blank=True, null=True)
+    lnuser = models.CharField(max_length=255, blank=True, null=True)
     linkedin = models.URLField(blank=True, null=True)
     portfolio = models.URLField(blank=True, null=True)
     section = models.ManyToManyField("Section", related_name="profiles")
@@ -38,7 +39,7 @@ class Profile(models.Model):
 class Section(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     title = models.CharField(max_length=255)
-    description = RichTextField(blank=True, null=True)
+    description = SummernoteTextField(blank=True, null=True)
     order = models.IntegerField(blank=True, null=True)
     key = models.CharField(max_length=255, blank=True, null=True)
 
@@ -74,8 +75,10 @@ class SectionItem(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     section = models.ForeignKey(Section, related_name="items", on_delete=models.CASCADE)
     title = models.CharField(max_length=255, blank=True, null=True)
-    description = RichTextField(blank=True, null=True)
+    description = SummernoteTextField(blank=True, null=True)
     link = models.URLField(blank=True, null=True)
+    github = models.URLField(blank=True, null=True)
+    demovid = models.URLField(blank=True, null=True)
     startdate = models.DateField(blank=True, null=True)
     enddate = models.DateField(blank=True, null=True)
     variation = models.ManyToManyField("Variation", related_name="section_items")

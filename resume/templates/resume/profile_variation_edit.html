@@ -261,7 +261,7 @@
                                 <div class="cv_project_title" style="display: flex; gap: 5px;flex-wrap: wrap; margin-bottom: 5px">
                                     <h4>{{ item.title | default:"" | safe}}</h4>
                                     {% if item.link %}
-                                        <a href="{{ item.linik }}" class="cv-link">{{ item.link }}</a>
+                                        <a href="{{ item.link }}" class="cv-link">{{ item.link }}</a>
                                     {% endif %}
                                 </div>
                                 <p>{{ item.description | default:'' | safe }}</p>
